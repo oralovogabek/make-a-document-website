@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rasm vositalari — Hujjatchi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">📄</div><span>Hujjatchi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="img_tools_title">Rasm vositalari</h1>
+      <p data-i18n="img_tools_desc">Rasmlarni PDF ga aylantirish va boshqarish</p>
+    </div>
+  </header>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <h3 data-i18n="tool_img_to_pdf">Rasm → PDF</h3>
+          <div class="dropzone" id="imgDropzone">
+            <div class="dropzone-icon">🖼️</div>
+            <p data-i18n="select_file">Fayl tanlang yoki sudrab tashlang</p>
+            <p class="hint">PNG, JPG, WEBP</p>
+            <input type="file" id="imgInput" accept="image/*" multiple hidden>
+          </div>
+          <ul class="file-list" id="imgFileList"></ul>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <button class="btn btn-primary" id="imgToPdfBtn" data-i18n="generate">Yaratish</button>
+            <button class="btn btn-secondary" id="imgClear" data-i18n="clear">Tozalash</button>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <h3 data-i18n="tool_img_to_pdf_desc">Rasmlarni professional PDF hujjatga aylantiring.</h3>
+          <p class="text-secondary">Bir yoki bir nechta rasmni tanlang — har biri alohida sahifa bo'ladi. A4 formatida PDF yuklab olinadi.</p>
+          <div id="imgPreview" class="mt-3 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi</span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const { PDFDocument } = PDFLib;
+    let imgFiles = [];
+
+    const dz = document.getElementById('imgDropzone');
+    const input = document.getElementById('imgInput');
+    dz.addEventListener('click', () => input.click());
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      addImages(e.dataTransfer.files);
+    });
+    input.addEventListener('change', () => addImages(input.files));
+
+    function addImages(files) {
+      Array.from(files).forEach(f => {
+        if (f.type.startsWith('image/')) imgFiles.push(f);
+      });
+      renderList();
+    }
+
+    function renderList() {
+      document.getElementById('imgFileList').innerHTML = imgFiles.map((f, i) =>
+        `<li class="file-item"><span class="name">${f.name}</span>
+         <button class="btn btn-sm btn-secondary" onclick="imgFiles.splice(${i},1);renderList()">✕</button></li>`
+      ).join('');
+      const prev = document.getElementById('imgPreview');
+      prev.innerHTML = '';
+      imgFiles.forEach(f => {
+        const img = document.createElement('img');
+        img.style.cssText = 'width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border)';
+        img.src = URL.createObjectURL(f);
+        prev.appendChild(img);
+      });
+    }
+    window.renderList = renderList;
+
+    document.getElementById('imgClear').addEventListener('click', () => {
+      imgFiles = [];
+      renderList();
+      input.value = '';
+    });
+
+    document.getElementById('imgToPdfBtn').addEventListener('click', async () => {
+      if (!imgFiles.length) {
+        showToast(t('error'), 'error');
+        return;
+      }
+      try {
+        const pdf = await PDFDocument.create();
+        for (const file of imgFiles) {
+          const bytes = await readFileAsArrayBuffer(file);
+          let image;
+          if (file.type === 'image/png') image = await pdf.embedPng(bytes);
+          else image = await pdf.embedJpg(bytes);
+          const page = pdf.addPage([595.28, 841.89]); // A4
+          const { width, height } = image.scale(1);
+          const scale = Math.min(page.getWidth() / width, page.getHeight() / height) * 0.9;
+          const w = width * scale;
+          const h = height * scale;
+          page.drawImage(image, {
+            x: (page.getWidth() - w) / 2,
+            y: (page.getHeight() - h) / 2,
+            width: w,
+            height: h
+          });
+        }
+        const out = await pdf.save();
+        downloadBlob(new Blob([out], { type: 'application/pdf' }), 'images.pdf');
+        showToast(t('success'), 'success');
+        const stats = JSON.parse(localStorage.getItem('hujjatchi_stats') || '{}');
+        stats.pdf = (stats.pdf || 0) + 1;
+        stats.docs = (stats.docs || 0) + 1;
+        localStorage.setItem('hujjatchi_stats', JSON.stringify(stats));
+      } catch (e) {
+        console.error(e);
+        showToast(t('error'), 'error');
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maxfiylik siyosati — Hujjatchi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">📄</div><span>Hujjatchi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="privacy_title">Maxfiylik siyosati</h1>
+      <p><span data-i18n="privacy_updated">Oxirgi yangilanish</span>: 2026-01-01</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container" style="max-width:720px">
+      <div class="card">
+        <h3>1. Umumiy qoidalar</h3>
+        <p class="text-secondary mt-1 mb-3">Hujjatchi platformasi foydalanuvchi maxfiyligini hurmat qiladi. Ushbu siyosat saytdan foydalanishda ma'lumotlaringiz qanday ishlatilishini tushuntiradi.</p>
+
+        <h3>2. Ma'lumotlar to'plash</h3>
+        <p class="text-secondary mt-1 mb-3">Platforma asosan brauzeringizda ishlaydi. Yuklangan PDF, rasm va boshqa fayllar serverga yuborilmaydi — ular faqat sizning qurilmangizda qayta ishlanadi. Til va mavzu sozlamalari localStorage orqali saqlanadi.</p>
+
+        <h3>3. Cookies va localStorage</h3>
+        <p class="text-secondary mt-1 mb-3">Biz tanlangan til (uz/ru/en) va dark/light rejimni localStorage da saqlaymiz. Bu ma'lumotlar faqat qulaylik uchun ishlatiladi va uchinchi tomonga uzatilmaydi.</p>
+
+        <h3>4. Uchinchi tomon xizmatlari</h3>
+        <p class="text-secondary mt-1 mb-3">Sayt ba'zi kutubxonalarni CDN orqali yuklaydi (pdf-lib, html2pdf, qrcodejs, Google Fonts). Ularning o'z maxfiylik siyosatlari amal qiladi.</p>
+
+        <h3>5. Aloqa</h3>
+        <p class="text-secondary mt-1">Savollar uchun <a href="contact.html" style="color:var(--primary)">Bog'lanish</a> sahifasidan foydalaning.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi</span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

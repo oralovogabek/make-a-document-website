@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rezyume yaratish — Hujjatchi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">📄</div><span>Hujjatchi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="resume_title">Rezyume yaratuvchi</h1>
+      <p data-i18n="resume_desc">Bir necha daqiqada professional CV yarating</p>
+    </div>
+  </header>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="resume-layout">
+        <div class="resume-sidebar">
+          <div class="tabs" id="resumeTabs">
+            <button class="tab active" data-tab="personal" data-i18n="resume_personal">Shaxsiy</button>
+            <button class="tab" data-tab="experience" data-i18n="resume_experience">Tajriba</button>
+            <button class="tab" data-tab="education" data-i18n="resume_education">Ta'lim</button>
+            <button class="tab" data-tab="skills" data-i18n="resume_skills">Ko'nikmalar</button>
+          </div>
+
+          <div id="form-personal">
+            <div class="form-group">
+              <label class="form-label" data-i18n="full_name">To'liq ism</label>
+              <input type="text" class="form-control" id="rName" placeholder="Ali Valiyev">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="job_title">Lavozim</label>
+              <input type="text" class="form-control" id="rTitle" placeholder="Frontend Developer">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="email">Email</label>
+              <input type="email" class="form-control" id="rEmail" placeholder="ali@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="phone">Telefon</label>
+              <input type="text" class="form-control" id="rPhone" placeholder="+998 90 123 45 67">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="location">Manzil</label>
+              <input type="text" class="form-control" id="rLocation" placeholder="Toshkent, O'zbekiston">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="summary">Qisqacha ma'lumot</label>
+              <textarea class="form-control" id="rSummary" rows="3" placeholder="Tajribali dasturchi..."></textarea>
+            </div>
+          </div>
+
+          <div id="form-experience" class="hidden">
+            <div id="expList"></div>
+            <button class="btn btn-secondary btn-sm mt-2" id="addExp" data-i18n="add_item">Qo'shish</button>
+          </div>
+
+          <div id="form-education" class="hidden">
+            <div id="eduList"></div>
+            <button class="btn btn-secondary btn-sm mt-2" id="addEdu" data-i18n="add_item">Qo'shish</button>
+          </div>
+
+          <div id="form-skills" class="hidden">
+            <div class="form-group">
+              <label class="form-label" data-i18n="resume_skills">Ko'nikmalar</label>
+              <input type="text" class="form-control" id="rSkills" placeholder="JavaScript, HTML, CSS, React">
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="resume_languages">Tillar</label>
+              <input type="text" class="form-control" id="rLangs" placeholder="O'zbek, Rus, Ingliz">
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <button class="btn btn-primary btn-block" id="downloadResume" data-i18n="resume_download">PDF yuklab olish</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="resume-preview" id="resumePreview">
+            <div style="border-bottom:3px solid #635BFF;padding-bottom:1rem;margin-bottom:1.5rem">
+              <h1 id="pName" style="font-size:1.75rem;color:#0f172a;margin:0">Ismingiz</h1>
+              <p id="pTitle" style="color:#635BFF;font-weight:600;margin:0.25rem 0 0.5rem">Lavozim</p>
+              <p id="pContact" style="color:#64748b;font-size:0.9rem;margin:0"></p>
+            </div>
+            <div id="pSummaryBlock" style="margin-bottom:1.5rem">
+              <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.05em;color:#635BFF;border-bottom:1px solid #e2e8f0;padding-bottom:0.35rem;margin-bottom:0.75rem">Summary</h3>
+              <p id="pSummary" style="color:#334155;font-size:0.9rem;line-height:1.6"></p>
+            </div>
+            <div id="pExpBlock" style="margin-bottom:1.5rem">
+              <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.05em;color:#635BFF;border-bottom:1px solid #e2e8f0;padding-bottom:0.35rem;margin-bottom:0.75rem">Experience</h3>
+              <div id="pExp"></div>
+            </div>
+            <div id="pEduBlock" style="margin-bottom:1.5rem">
+              <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.05em;color:#635BFF;border-bottom:1px solid #e2e8f0;padding-bottom:0.35rem;margin-bottom:0.75rem">Education</h3>
+              <div id="pEdu"></div>
+            </div>
+            <div id="pSkillsBlock">
+              <h3 style="font-size:0.95rem;text-transform:uppercase;letter-spacing:0.05em;color:#635BFF;border-bottom:1px solid #e2e8f0;padding-bottom:0.35rem;margin-bottom:0.75rem">Skills & Languages</h3>
+              <p id="pSkills" style="color:#334155;font-size:0.9rem"></p>
+              <p id="pLangs" style="color:#334155;font-size:0.9rem;margin-top:0.35rem"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi</span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/resume.js"></script>
+</body>
+</html>

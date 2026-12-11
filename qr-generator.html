@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Generator — Hujjatchi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">📄</div><span>Hujjatchi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="qr_title">QR kod generator</h1>
+      <p data-i18n="qr_desc">Matn, havola yoki kontakt uchun QR kod yarating</p>
+    </div>
+  </header>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <h3 data-i18n="qr_content">QR kod matni</h3>
+          <div class="form-group">
+            <textarea class="form-control" id="qrText" rows="4" placeholder="https://example.com yoki istalgan matn"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="qr_size">O'lcham</label>
+            <select class="form-control" id="qrSize">
+              <option value="128">128 px</option>
+              <option value="200" selected>200 px</option>
+              <option value="256">256 px</option>
+              <option value="300">300 px</option>
+              <option value="400">400 px</option>
+            </select>
+          </div>
+          <div class="flex gap-2 flex-wrap">
+            <button class="btn btn-primary" id="qrGenerate" data-i18n="generate">Yaratish</button>
+            <button class="btn btn-secondary" id="qrDownload" data-i18n="qr_download">PNG yuklab olish</button>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <div class="qr-result">
+            <div id="qrcode"></div>
+            <p class="text-secondary text-center" id="qrHint" data-i18n="qr_desc">Matn, havola yoki kontakt uchun QR kod yarating</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi</span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    let qrInstance = null;
+
+    function generateQR() {
+      const text = document.getElementById('qrText').value.trim();
+      if (!text) {
+        showToast(t('error'), 'error');
+        return;
+      }
+      const size = parseInt(document.getElementById('qrSize').value, 10);
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+      qrInstance = new QRCode(container, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: '#0f172a',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+      document.getElementById('qrHint').style.display = 'none';
+      const stats = JSON.parse(localStorage.getItem('hujjatchi_stats') || '{}');
+      stats.qr = (stats.qr || 0) + 1;
+      stats.docs = (stats.docs || 0) + 1;
+      localStorage.setItem('hujjatchi_stats', JSON.stringify(stats));
+      showToast(t('success'), 'success');
+    }
+
+    document.getElementById('qrGenerate').addEventListener('click', generateQR);
+    document.getElementById('qrText').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && e.ctrlKey) generateQR();
+    });
+
+    document.getElementById('qrDownload').addEventListener('click', () => {
+      const canvas = document.querySelector('#qrcode canvas');
+      const img = document.querySelector('#qrcode img');
+      let dataUrl;
+      if (canvas) dataUrl = canvas.toDataURL('image/png');
+      else if (img) dataUrl = img.src;
+      else {
+        showToast(t('error'), 'error');
+        return;
+      }
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'qrcode.png';
+      a.click();
+    });
+  </script>
+</body>
+</html>

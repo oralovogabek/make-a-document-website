@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hujjatchi — Barcha hujjatlar uchun yagona platforma</title>
+  <meta name="description" content="PDF hujjatlar, professional rezyumelar va boshqa muhim hujjatlarni bitta platformada yarating.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">📄</div>
+        <span>Hujjatchi</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect" aria-label="Language">
+          <option value="uz">UZ</option>
+          <option value="ru">RU</option>
+          <option value="en">EN</option>
+        </select>
+        <button class="icon-btn" id="themeToggle" title="Theme">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-content fade-in">
+        <div class="hero-badge">
+          <span>✨</span>
+          <span data-i18n="hero_badge">Universal hujjatlar platformasi</span>
+        </div>
+        <h1 data-i18n="hero_title">Hujjatlaringizni oson va tez yarating!</h1>
+        <p data-i18n="hero_desc">PDF hujjatlar, professional rezyumelar va boshqa muhim hujjatlarni bitta platformada yarating.</p>
+        <div class="hero-btns">
+          <a href="dashboard.html" class="btn btn-primary btn-lg" data-i18n="create_doc">Hujjat yaratish</a>
+          <a href="pdf-tools.html" class="btn btn-secondary btn-lg" data-i18n="view_all">Barcha vositalarni ko'rish</a>
+        </div>
+        <div class="hero-cards">
+          <div class="float-card">
+            <div class="icon" style="background:linear-gradient(135deg,#635BFF,#8B5CF6)">📄</div>
+            <div>
+              <strong data-i18n="tool_resume">Rezyume yaratish</strong>
+              <div class="text-muted" style="font-size:0.8rem">PDF</div>
+            </div>
+          </div>
+          <div class="float-card">
+            <div class="icon" style="background:linear-gradient(135deg,#0EA5E9,#635BFF)">🔗</div>
+            <div>
+              <strong data-i18n="tool_pdf_merge">PDF birlashtirish</strong>
+              <div class="text-muted" style="font-size:0.8rem">Tools</div>
+            </div>
+          </div>
+          <div class="float-card">
+            <div class="icon" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">📱</div>
+            <div>
+              <strong data-i18n="tool_qr">QR kod</strong>
+              <div class="text-muted" style="font-size:0.8rem">Generator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Tools -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 data-i18n="popular_tools">Mashhur vositalar</h2>
+        <p class="text-secondary mt-1" data-i18n="popular_tools_desc">Eng ko'p ishlatiladigan vositalarimiz</p>
+      </div>
+      <div class="tools-grid">
+        <a href="pdf-tools.html#merge" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#635BFF,#8B5CF6)">📑</div>
+          <h3 data-i18n="tool_pdf_merge">PDF birlashtirish</h3>
+          <p data-i18n="tool_pdf_merge_desc">Bir nechta PDF fayllarni bitta faylga birlashtiring.</p>
+        </a>
+        <a href="pdf-tools.html#split" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">✂️</div>
+          <h3 data-i18n="tool_pdf_split">PDF ajratish</h3>
+          <p data-i18n="tool_pdf_split_desc">PDF faylni alohida sahifalarga ajrating.</p>
+        </a>
+        <a href="pdf-tools.html#compress" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">🗜️</div>
+          <h3 data-i18n="tool_pdf_compress">PDF siqish</h3>
+          <p data-i18n="tool_pdf_compress_desc">PDF hajmini sifatni saqlagan holda kichraytiring.</p>
+        </a>
+        <a href="image-tools.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">🖼️</div>
+          <h3 data-i18n="tool_img_to_pdf">Rasm → PDF</h3>
+          <p data-i18n="tool_img_to_pdf_desc">Rasmlarni professional PDF hujjatga aylantiring.</p>
+        </a>
+        <a href="resume-builder.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">👔</div>
+          <h3 data-i18n="tool_resume">Rezyume yaratish</h3>
+          <p data-i18n="tool_resume_desc">Zamonaviy va professional CV yarating.</p>
+        </a>
+        <a href="qr-generator.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">📱</div>
+          <h3 data-i18n="tool_qr">QR kod</h3>
+          <p data-i18n="tool_qr_desc">Istalgan matn yoki havola uchun QR kod yarating.</p>
+        </a>
+        <a href="document-templates.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#EC4899,#F43F5E)">📋</div>
+          <h3 data-i18n="tool_templates">Hujjat shablonlari</h3>
+          <p data-i18n="tool_templates_desc">Tayyor shablonlardan foydalanib hujjat yarating.</p>
+        </a>
+        <a href="text-tools.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">✍️</div>
+          <h3 data-i18n="tool_text">Matn vositalari</h3>
+          <p data-i18n="tool_text_desc">Matnni formatlash, hisoblash va tahlil qilish.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section" style="background:var(--bg-card);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 data-i18n="why_us">Nima uchun Hujjatchi?</h2>
+        <p class="text-secondary mt-1" data-i18n="why_us_desc">Professional hujjatlar uchun barcha kerakli vositalar bir joyda</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="icon">⚡</div>
+          <h3 data-i18n="feature_fast">Tezkor ishlash</h3>
+          <p class="text-secondary mt-1" data-i18n="feature_fast_desc">Barcha operatsiyalar brauzerda bajariladi — serverga yuklash shart emas.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🔒</div>
+          <h3 data-i18n="feature_secure">Xavfsiz</h3>
+          <p class="text-secondary mt-1" data-i18n="feature_secure_desc">Fayllaringiz qurilmangizda qoladi. Hech narsa serverga yuborilmaydi.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🎁</div>
+          <h3 data-i18n="feature_free">Bepul</h3>
+          <p class="text-secondary mt-1" data-i18n="feature_free_desc">Asosiy vositalar to'liq bepul va cheklovlarsiz.</p>
+        </div>
+        <div class="feature-item">
+          <div class="icon">🌐</div>
+          <h3 data-i18n="feature_multi">Ko'p tillilik</h3>
+          <p class="text-secondary mt-1" data-i18n="feature_multi_desc">O'zbek, rus va ingliz tillarida to'liq qo'llab-quvvatlash.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container text-center">
+      <h2 class="gradient-text" data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</h2>
+      <p class="text-secondary mt-2 mb-3" style="max-width:500px;margin-left:auto;margin-right:auto" data-i18n="hero_desc">PDF hujjatlar, professional rezyumelar va boshqa muhim hujjatlarni bitta platformada yarating.</p>
+      <a href="dashboard.html" class="btn btn-primary btn-lg" data-i18n="create_doc">Hujjat yaratish</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo" style="margin-bottom:1rem">
+            <div class="logo-icon">📄</div>
+            <span>Hujjatchi</span>
+          </a>
+          <p class="text-secondary" style="font-size:0.9rem;max-width:280px" data-i18n="footer_desc">Barcha hujjatlaringiz uchun yagona platforma. Tezkor, xavfsiz va bepul.</p>
+        </div>
+        <div>
+          <h4 data-i18n="footer_tools">Vositalar</h4>
+          <ul>
+            <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+            <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+            <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+            <li><a href="qr-generator.html" data-i18n="nav_qr">QR generator</a></li>
+            <li><a href="text-tools.html" data-i18n="nav_text">Matn vositalari</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_company">Kompaniya</h4>
+          <ul>
+            <li><a href="about.html" data-i18n="nav_about">Biz haqimizda</a></li>
+            <li><a href="contact.html" data-i18n="nav_contact">Bog'lanish</a></li>
+            <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer_legal">Huquqiy</h4>
+          <ul>
+            <li><a href="privacy.html" data-i18n="privacy_policy">Maxfiylik siyosati</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Hujjatchi. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

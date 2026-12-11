@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matn vositalari — Hujjatchi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">📄</div><span>Hujjatchi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="text_tools_title">Matn vositalari</h1>
+      <p data-i18n="text_tools_desc">Matn bilan ishlash vositalari</p>
+    </div>
+  </header>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="tool-layout">
+        <div class="tool-panel">
+          <textarea class="form-control" id="textInput" rows="12" placeholder="Matnni shu yerga yozing..." style="min-height:280px"></textarea>
+          <div class="mt-3 flex gap-2 flex-wrap">
+            <button class="btn btn-secondary btn-sm" id="toUpper" data-i18n="uppercase">Katta harf</button>
+            <button class="btn btn-secondary btn-sm" id="toLower" data-i18n="lowercase">Kichik harf</button>
+            <button class="btn btn-secondary btn-sm" id="toCap" data-i18n="capitalize">Bosh harf</button>
+            <button class="btn btn-secondary btn-sm" id="copyText" data-i18n="copy">Nusxa olish</button>
+            <button class="btn btn-secondary btn-sm" id="clearText" data-i18n="clear">Tozalash</button>
+          </div>
+        </div>
+        <div class="tool-panel">
+          <h3 data-i18n="text_tools_title">Statistika</h3>
+          <div class="dashboard-grid" style="grid-template-columns:1fr 1fr">
+            <div class="stat-card">
+              <div>
+                <div class="value" id="wordCount">0</div>
+                <div class="label" data-i18n="word_count">So'zlar soni</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="value" id="charCount">0</div>
+                <div class="label" data-i18n="char_count">Belgilar soni</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="value" id="charNoSpace">0</div>
+                <div class="label" data-i18n="char_no_space">Bo'shliqsiz</div>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div>
+                <div class="value" id="lineCount">0</div>
+                <div class="label" data-i18n="lines">Qatorlar</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi</span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const input = document.getElementById('textInput');
+    function updateStats() {
+      const text = input.value;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      document.getElementById('wordCount').textContent = words;
+      document.getElementById('charCount').textContent = text.length;
+      document.getElementById('charNoSpace').textContent = text.replace(/\s/g, '').length;
+      document.getElementById('lineCount').textContent = text ? text.split('\n').length : 0;
+    }
+    input.addEventListener('input', updateStats);
+    document.getElementById('toUpper').addEventListener('click', () => { input.value = input.value.toUpperCase(); updateStats(); });
+    document.getElementById('toLower').addEventListener('click', () => { input.value = input.value.toLowerCase(); updateStats(); });
+    document.getElementById('toCap').addEventListener('click', () => {
+      input.value = input.value.replace(/\b\w/g, c => c.toUpperCase());
+      updateStats();
+    });
+    document.getElementById('copyText').addEventListener('click', () => {
+      navigator.clipboard.writeText(input.value).then(() => showToast(t('success'), 'success'));
+    });
+    document.getElementById('clearText').addEventListener('click', () => { input.value = ''; updateStats(); });
+  </script>
+</body>
+</html>

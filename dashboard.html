@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Hujjatchi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">📄</div>
+        <span>Hujjatchi</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="dash_title">Boshqaruv paneli</h1>
+      <p data-i18n="dash_welcome">Xush kelibsiz!</p>
+    </div>
+  </header>
+
+  <section class="section-sm">
+    <div class="container">
+      <h3 class="mb-3" data-i18n="dash_stats">Statistika</h3>
+      <div class="dashboard-grid mb-4">
+        <div class="stat-card">
+          <div class="icon" style="background:linear-gradient(135deg,#635BFF,#8B5CF6)">📄</div>
+          <div>
+            <div class="value" id="statDocs">0</div>
+            <div class="label" data-i18n="nav_docs">Hujjatlar</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">📑</div>
+          <div>
+            <div class="value" id="statPdf">0</div>
+            <div class="label">PDF</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon" style="background:linear-gradient(135deg,#10B981,#14B8A6)">👔</div>
+          <div>
+            <div class="value" id="statResume">0</div>
+            <div class="label" data-i18n="nav_resume">Rezyume</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">📱</div>
+          <div>
+            <div class="value" id="statQr">0</div>
+            <div class="label">QR</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="mb-3" data-i18n="dash_quick">Tezkor harakatlar</h3>
+      <div class="tools-grid">
+        <a href="resume-builder.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#8B5CF6,#EC4899)">👔</div>
+          <h3 data-i18n="tool_resume">Rezyume yaratish</h3>
+          <p data-i18n="tool_resume_desc">Zamonaviy va professional CV yarating.</p>
+        </a>
+        <a href="pdf-tools.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#635BFF,#8B5CF6)">📑</div>
+          <h3 data-i18n="tool_pdf_merge">PDF birlashtirish</h3>
+          <p data-i18n="tool_pdf_merge_desc">Bir nechta PDF fayllarni bitta faylga birlashtiring.</p>
+        </a>
+        <a href="image-tools.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#10B981,#0EA5E9)">🖼️</div>
+          <h3 data-i18n="tool_img_to_pdf">Rasm → PDF</h3>
+          <p data-i18n="tool_img_to_pdf_desc">Rasmlarni professional PDF hujjatga aylantiring.</p>
+        </a>
+        <a href="qr-generator.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#6366F1,#8B5CF6)">📱</div>
+          <h3 data-i18n="tool_qr">QR kod</h3>
+          <p data-i18n="tool_qr_desc">Istalgan matn yoki havola uchun QR kod yarating.</p>
+        </a>
+        <a href="document-templates.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#EC4899,#F43F5E)">📋</div>
+          <h3 data-i18n="tool_templates">Hujjat shablonlari</h3>
+          <p data-i18n="tool_templates_desc">Tayyor shablonlardan foydalanib hujjat yarating.</p>
+        </a>
+        <a href="text-tools.html" class="tool-card card-hover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#14B8A6,#0EA5E9)">✍️</div>
+          <h3 data-i18n="tool_text">Matn vositalari</h3>
+          <p data-i18n="tool_text_desc">Matnni formatlash, hisoblash va tahlil qilish.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi. <span data-i18n="footer_rights">Barcha huquqlar himoyalangan.</span></span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Simple local stats
+    document.addEventListener('DOMContentLoaded', () => {
+      const stats = JSON.parse(localStorage.getItem('hujjatchi_stats') || '{"docs":0,"pdf":0,"resume":0,"qr":0}');
+      document.getElementById('statDocs').textContent = stats.docs || 0;
+      document.getElementById('statPdf').textContent = stats.pdf || 0;
+      document.getElementById('statResume').textContent = stats.resume || 0;
+      document.getElementById('statQr').textContent = stats.qr || 0;
+    });
+  </script>
+</body>
+</html>

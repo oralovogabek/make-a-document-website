@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hujjat shablonlari — Hujjatchi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23635BFF'/><text y='.9em' x='50%' text-anchor='middle' font-size='60' fill='white'>H</text></svg>">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo"><div class="logo-icon">📄</div><span>Hujjatchi</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" data-i18n="nav_home">Bosh sahifa</a></li>
+        <li><a href="pdf-tools.html" data-i18n="nav_pdf">PDF vositalari</a></li>
+        <li><a href="resume-builder.html" data-i18n="nav_resume">Rezyume</a></li>
+        <li><a href="document-templates.html" data-i18n="nav_docs">Hujjatlar</a></li>
+        <li><a href="image-tools.html" data-i18n="nav_images">Rasm vositalari</a></li>
+        <li><a href="dashboard.html" data-i18n="nav_dashboard">Dashboard</a></li>
+      </ul>
+      <div class="nav-actions">
+        <select class="lang-select" id="langSelect"><option value="uz">UZ</option><option value="ru">RU</option><option value="en">EN</option></select>
+        <button class="icon-btn" id="themeToggle">🌙</button>
+        <button class="mobile-toggle" id="mobileToggle">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 data-i18n="templates_title">Hujjat shablonlari</h1>
+      <p data-i18n="templates_desc">Tayyor shablonlardan foydalanib hujjat yarating</p>
+    </div>
+  </header>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="tools-grid" id="templatesGrid">
+        <div class="tool-card card-hover" data-template="application">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#635BFF,#8B5CF6)">📝</div>
+          <h3>Ariza</h3>
+          <p class="text-secondary">Ishga ariza / formal application letter</p>
+          <button class="btn btn-primary btn-sm mt-2 use-template">Foydalanish</button>
+        </div>
+        <div class="tool-card card-hover" data-template="cover">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#0EA5E9,#06B6D4)">✉️</div>
+          <h3>Cover Letter</h3>
+          <p class="text-secondary">Motivatsion xat / cover letter</p>
+          <button class="btn btn-primary btn-sm mt-2 use-template">Foydalanish</button>
+        </div>
+        <div class="tool-card card-hover" data-template="invoice">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#10B981,#14B8A6)">🧾</div>
+          <h3>Hisob-faktura</h3>
+          <p class="text-secondary">Oddiy invoice / hisob-faktura</p>
+          <button class="btn btn-primary btn-sm mt-2 use-template">Foydalanish</button>
+        </div>
+        <div class="tool-card card-hover" data-template="certificate">
+          <div class="tool-icon" style="background:linear-gradient(135deg,#F59E0B,#EF4444)">🏆</div>
+          <h3>Sertifikat</h3>
+          <p class="text-secondary">Oddiy sertifikat shabloni</p>
+          <button class="btn btn-primary btn-sm mt-2 use-template">Foydalanish</button>
+        </div>
+      </div>
+
+      <div id="templateEditor" class="hidden mt-4">
+        <div class="tool-layout">
+          <div class="tool-panel">
+            <h3 id="editorTitle">Shablon</h3>
+            <div id="editorFields"></div>
+            <div class="mt-3 flex gap-2">
+              <button class="btn btn-primary" id="downloadTemplate" data-i18n="download">Yuklab olish</button>
+              <button class="btn btn-secondary" id="closeEditor" data-i18n="back">Orqaga</button>
+            </div>
+          </div>
+          <div class="tool-panel">
+            <div id="templatePreview" style="background:white;color:#0f172a;padding:2rem;border-radius:12px;min-height:400px;box-shadow:var(--shadow-lg)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border:none;padding-top:0">
+        <span>© 2026 Hujjatchi</span>
+        <span data-i18n="slogan">Barcha hujjatlaringiz uchun yagona platforma.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const templates = {
+      application: {
+        title: 'Ariza',
+        fields: [
+          { id: 'from', label: 'Kimdan', value: 'Ali Valiyev' },
+          { id: 'to', label: 'Kimga', value: "Direktor" },
+          { id: 'org', label: 'Tashkilot', value: 'ABC Company' },
+          { id: 'subject', label: 'Mavzu', value: 'Ishga qabul qilish haqida' },
+          { id: 'body', label: 'Matn', value: "Hurmatli rahbar,\n\nMen sizning kompaniyangizda ishlashni xohlaman. Mening tajribam va ko'nikmalarim ushbu lavozimga mos keladi.\n\nHurmat bilan,\nAli Valiyev", type: 'textarea' }
+        ],
+        render: (d) => `
+          <div style="font-family:serif;line-height:1.7">
+            <p style="text-align:right">${d.from}<br>${new Date().toLocaleDateString()}</p>
+            <p><strong>${d.to}</strong><br>${d.org}</p>
+            <p><strong>Mavzu:</strong> ${d.subject}</p>
+            <div style="white-space:pre-wrap;margin-top:1.5rem">${d.body}</div>
+          </div>`
+      },
+      cover: {
+        title: 'Cover Letter',
+        fields: [
+          { id: 'name', label: 'Ism', value: 'Ali Valiyev' },
+          { id: 'email', label: 'Email', value: 'ali@example.com' },
+          { id: 'position', label: 'Lavozim', value: 'Frontend Developer' },
+          { id: 'company', label: 'Kompaniya', value: 'Tech Corp' },
+          { id: 'body', label: 'Matn', value: "Dear Hiring Manager,\n\nI am writing to express my interest in the Frontend Developer position at Tech Corp. With strong skills in modern web technologies, I am confident I can contribute to your team.\n\nBest regards,\nAli Valiyev", type: 'textarea' }
+        ],
+        render: (d) => `
+          <div style="line-height:1.7">
+            <p><strong>${d.name}</strong><br>${d.email}</p>
+            <p style="margin-top:1.5rem">${new Date().toLocaleDateString()}<br>${d.company}</p>
+            <p style="margin-top:1.5rem">Re: ${d.position}</p>
+            <div style="white-space:pre-wrap;margin-top:1.5rem">${d.body}</div>
+          </div>`
+      },
+      invoice: {
+        title: 'Hisob-faktura',
+        fields: [
+          { id: 'from', label: 'Kimdan', value: 'My Business' },
+          { id: 'to', label: 'Mijoz', value: 'Client Name' },
+          { id: 'item', label: 'Xizmat', value: 'Web development' },
+          { id: 'amount', label: 'Summa', value: '5 000 000 UZS' },
+          { id: 'note', label: 'Izoh', value: "To'lov 7 kun ichida amalga oshirilishi so'raladi." }
+        ],
+        render: (d) => `
+          <div>
+            <h2 style="color:#635BFF;margin-bottom:1.5rem">INVOICE</h2>
+            <div style="display:flex;justify-content:space-between;margin-bottom:2rem">
+              <div><strong>From:</strong><br>${d.from}</div>
+              <div><strong>To:</strong><br>${d.to}</div>
+            </div>
+            <table style="width:100%;border-collapse:collapse">
+              <tr style="background:#f1f5f9"><th style="padding:0.75rem;text-align:left">Item</th><th style="padding:0.75rem;text-align:right">Amount</th></tr>
+              <tr><td style="padding:0.75rem;border-bottom:1px solid #e2e8f0">${d.item}</td><td style="padding:0.75rem;text-align:right;border-bottom:1px solid #e2e8f0">${d.amount}</td></tr>
+            </table>
+            <p style="margin-top:1.5rem;color:#64748b">${d.note}</p>
+          </div>`
+      },
+      certificate: {
+        title: 'Sertifikat',
+        fields: [
+          { id: 'name', label: 'Ism', value: 'Ali Valiyev' },
+          { id: 'course', label: 'Kurs / yutuq', value: 'Frontend Development' },
+          { id: 'org', label: 'Tashkilot', value: 'Hujjatchi Academy' },
+          { id: 'date', label: 'Sana', value: new Date().toLocaleDateString() }
+        ],
+        render: (d) => `
+          <div style="text-align:center;padding:2rem;border:4px double #635BFF;border-radius:8px">
+            <h2 style="color:#635BFF;letter-spacing:0.15em;margin-bottom:0.5rem">CERTIFICATE</h2>
+            <p style="color:#64748b">This is to certify that</p>
+            <h1 style="font-size:1.75rem;margin:1rem 0;color:#0f172a">${d.name}</h1>
+            <p style="color:#64748b">has successfully completed</p>
+            <h3 style="color:#635BFF;margin:0.75rem 0">${d.course}</h3>
+            <p style="margin-top:1.5rem;color:#64748b">${d.org} · ${d.date}</p>
+          </div>`
+      }
+    };
+
+    let currentTemplate = null;
+
+    document.querySelectorAll('.use-template').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const card = e.target.closest('[data-template]');
+        openTemplate(card.dataset.template);
+      });
+    });
+
+    function openTemplate(key) {
+      currentTemplate = templates[key];
+      document.getElementById('templatesGrid').classList.add('hidden');
+      document.getElementById('templateEditor').classList.remove('hidden');
+      document.getElementById('editorTitle').textContent = currentTemplate.title;
+      const fields = document.getElementById('editorFields');
+      fields.innerHTML = currentTemplate.fields.map(f => `
+        <div class="form-group">
+          <label class="form-label">${f.label}</label>
+          ${f.type === 'textarea'
+            ? `<textarea class="form-control" id="tf_${f.id}" rows="5">${f.value}</textarea>`
+            : `<input class="form-control" id="tf_${f.id}" value="${f.value}">`}
+        </div>
+      `).join('');
+      fields.querySelectorAll('input, textarea').forEach(el => {
+        el.addEventListener('input', updateTemplatePreview);
+      });
+      updateTemplatePreview();
+    }
+
+    function updateTemplatePreview() {
+      if (!currentTemplate) return;
+      const data = {};
+      currentTemplate.fields.forEach(f => {
+        data[f.id] = document.getElementById('tf_' + f.id)?.value || '';
+      });
+      document.getElementById('templatePreview').innerHTML = currentTemplate.render(data);
+    }
+
+    document.getElementById('closeEditor').addEventListener('click', () => {
+      document.getElementById('templateEditor').classList.add('hidden');
+      document.getElementById('templatesGrid').classList.remove('hidden');
+    });
+
+    document.getElementById('downloadTemplate').addEventListener('click', () => {
+      const el = document.getElementById('templatePreview');
+      html2pdf().set({
+        margin: 12,
+        filename: (currentTemplate?.title || 'document') + '.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(el).save().then(() => {
+        showToast(t('success'), 'success');
+        const stats = JSON.parse(localStorage.getItem('hujjatchi_stats') || '{}');
+        stats.docs = (stats.docs || 0) + 1;
+        localStorage.setItem('hujjatchi_stats', JSON.stringify(stats));
+      });
+    });
+  </script>
+</body>
+</html>
